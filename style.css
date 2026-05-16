@@ -1,0 +1,105 @@
+:root {
+    --primary: #6366f1; /* Indigo */
+    --accent: #10b981; /* Emerald */
+    --li-blue: #0077b5; /* LinkedIn Color */
+    --dark: #020617;
+    --text: #f8fafc;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Energy background radial gradients */
+.bg-mesh {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+}
+
+/* Profile Photo Circular Styling */
+.profile-frame {
+    width: 170px; height: 170px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    padding: 5px;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.profile-img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Nav Styles */
+nav {
+    display: flex; justify-content: space-between; padding: 20px 8%; align-items: center;
+    backdrop-filter: blur(15px); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+.logo span { color: var(--primary); }
+
+.nav-links a { color: #94a3b8; text-decoration: none; margin: 0 12px; font-weight: 600; font-size: 0.85rem; }
+
+/* Fixed Social Layout to prevent block overlap */
+.nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 1010;
+}
+.linkedin-nav { color: var(--li-blue); text-decoration: none; font-weight: 700; font-size: 0.85rem; }
+
+.btn-hire { background: white; color: var(--dark); padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+.btn-hire:hover { background: var(--primary); color: white; }
+
+/* Hero and Dashboard */
+.hero { padding: 60px 5% 40px; text-align: center; }
+.main-title { font-size: 2.8rem; line-height: 1.2; margin: 20px 0; font-weight: 700; }
+.bold-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.badge { background: var(--glass); border: 1px solid var(--border); padding: 6px 16px; border-radius: 50px; font-size: 0.75rem; color: var(--primary); font-weight: 600; }
+
+.dashboard { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.dash-box { background: var(--glass); border: 1px solid var(--border); padding: 12px 24px; border-radius: 12px; text-decoration: none; transition: 0.3s ease; text-align: left; min-width: 150px; }
+.dash-box:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.08); border-color: var(--primary); }
+
+.dash-label { display: block; font-size: 0.6rem; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 1.5px; }
+.dash-val { display: block; font-size: 0.9rem; color: white; font-weight: 600; margin-top: 2px; }
+
+/* Content Sections */
+.section { padding: 50px 8%; max-width: 1100px; margin: 0 auto; }
+.title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; color: #64748b; margin-bottom: 25px; }
+.glass-card, .glass-project { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--border); padding: 30px; border-radius: 20px; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+.skill-card h4 { color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
+
+.project-container { display: flex; flex-direction: column; gap: 20px; }
+.highlight { border-left: 4px solid var(--primary); }
+.tag { color: var(--primary); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; display: block; }
+
+/* Timeline History */
+.edu-item { padding-bottom: 30px; border-left: 2px solid var(--primary); padding-left: 25px; position: relative; }
+.edu-item::before { content: ""; position: absolute; left: -6px; top: 0; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary); }
+
+footer { text-align: center; padding: 60px; border-top: 1px solid var(--border); color: #475569; font-size: 0.85rem; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .dashboard { flex-direction: column; }
+    .dash-box { min-width: 100%; }
+}
